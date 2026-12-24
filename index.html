@@ -22,7 +22,13 @@
     <div class="name in" style="--d:120ms">MIKEY SORGELOOS</div>
     <div class="sub in" style="--d:200ms">Websites &amp; automation</div>
 
-    <div class="soon in" style="--d:300ms">COMING SOON</div>
+    <div class="machine in" style="--d:300ms" data-word="MAINTENANCE" role="img" aria-label="Under maintenance">
+      <span class="rail" aria-hidden="true"></span><span class="post l" aria-hidden="true"></span><span class="post r" aria-hidden="true"></span>
+      <svg class="gear l" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="2.2 2.2"/><circle cx="10" cy="10" r="4.6" fill="#0B0D0C" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="1.3" fill="currentColor"/></svg>
+      <svg class="gear r" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="2.2 2.2"/><circle cx="10" cy="10" r="4.6" fill="#0B0D0C" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="1.3" fill="currentColor"/></svg>
+      <span class="head" aria-hidden="true"><span class="car"></span><span class="nozzle"></span><span class="beam"></span></span>
+      <span class="word" aria-hidden="true">MAINTENANCE</span>
+    </div>
     <h1 class="in" style="--d:380ms"><span>Need a website?</span> <span>I'd love to help you out.</span></h1>
     <p class="lead in" style="--d:460ms">My new website is almost ready. I build websites and Python automation for small businesses, clubs and freelancers in Belgium.</p>
 
@@ -69,6 +75,40 @@
     } finally { btn.disabled = false; }
   });
   email.addEventListener("input", () => { if (note.classList.contains("err")) { note.classList.remove("err"); note.textContent = okText; } });
+  /* machine that builds the word */
+  (() => {
+    const m = document.querySelector(".machine"); if (!m) return;
+    const w = m.querySelector(".word"), head = m.querySelector(".head");
+    w.innerHTML = [...m.dataset.word].map(c => `<span><i>${c === " " ? "&nbsp;" : c}</i></span>`).join("");
+    const L = [...w.children];
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { L.forEach(s => s.classList.add("on")); m.classList.add("static"); return; }
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const moveTo = x => { head.style.transform = `translateX(${x - head.offsetWidth / 2}px)`; };
+    const center = s => {
+      const ls = parseFloat(getComputedStyle(w).letterSpacing) || 0, r = s.firstChild.getBoundingClientRect(), mr = m.getBoundingClientRect();
+      return (r.left - mr.left) + (r.width - ls) / 2;
+    };
+    const startX = () => center(L[0]) - 26, endX = () => center(L[L.length - 1]) + 16;
+    (async () => {
+      await document.fonts.ready; head.style.transition = "none"; moveTo(startX()); head.offsetWidth; head.style.transition = "";
+      await sleep(1100);
+      for (;;) {
+        m.classList.add("run");
+        for (const s of L) {
+          moveTo(center(s)); await sleep(300);
+          head.classList.add("firing"); s.classList.add("printing", "on");
+          await sleep(400);
+          head.classList.remove("firing"); s.classList.remove("printing");
+        }
+        moveTo(endX()); await sleep(400);
+        m.classList.remove("run"); m.classList.add("built");
+        await sleep(3400);
+        m.classList.remove("built");
+        for (const s of [...L].reverse()) { s.classList.remove("on"); await sleep(45); }
+        moveTo(startX()); await sleep(1100);
+      }
+    })();
+  })();
 </script>
 </body>
 </html>
