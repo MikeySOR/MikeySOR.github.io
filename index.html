@@ -23,11 +23,23 @@
     <div class="sub in" style="--d:200ms">Websites &amp; automation</div>
 
     <div class="machine in" style="--d:300ms" data-word="MAINTENANCE" role="img" aria-label="Under maintenance">
-      <span class="rail" aria-hidden="true"></span><span class="post l" aria-hidden="true"></span><span class="post r" aria-hidden="true"></span>
-      <svg class="gear l" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="2.2 2.2"/><circle cx="10" cy="10" r="4.6" fill="#0B0D0C" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="1.3" fill="currentColor"/></svg>
-      <svg class="gear r" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="2.2 2.2"/><circle cx="10" cy="10" r="4.6" fill="#0B0D0C" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="1.3" fill="currentColor"/></svg>
-      <span class="head" aria-hidden="true"><span class="car"></span><span class="nozzle"></span><span class="beam"></span></span>
       <span class="word" aria-hidden="true">MAINTENANCE</span>
+      <span class="dozer" aria-hidden="true">
+        <span class="puff"></span><span class="puff p2"></span>
+        <svg viewBox="0 0 60 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+          <g class="bob">
+            <path d="M6 24V15h28v9" fill="#0B0D0C"/>
+            <path d="M10 15V5h14l4 10" fill="#0B0D0C"/>
+            <path d="M13 12.5V8h8.5l2 4.5z" stroke-width="1"/>
+            <path d="M31 15V9" stroke-width="2"/>
+            <path d="M34 19l9 2.5M34 23l9 3"/>
+            <path d="M44 12c5 5 5 16 0 21" stroke-width="2.4"/>
+            <path class="pile" d="M47 33q2-5 5-3.5q3-2.5 6.5 3.5z" fill="currentColor" stroke="none"/>
+          </g>
+          <rect class="track" x="3" y="24.5" width="32" height="8.5" rx="4.25"/>
+          <circle cx="8" cy="28.75" r="2.3"/><circle cx="19" cy="28.75" r="1.8"/><circle cx="30" cy="28.75" r="2.3"/>
+        </svg>
+      </span>
     </div>
     <h1 class="in" style="--d:380ms"><span>Need a website?</span> <span>I'd love to help you out.</span></h1>
     <p class="lead in" style="--d:460ms">My new website is almost ready. I build websites and Python automation for small businesses, clubs and freelancers in Belgium.</p>
@@ -75,37 +87,50 @@
     } finally { btn.disabled = false; }
   });
   email.addEventListener("input", () => { if (note.classList.contains("err")) { note.classList.remove("err"); note.textContent = okText; } });
-  /* machine that builds the word */
+  /* little bulldozer that builds the word */
   (() => {
     const m = document.querySelector(".machine"); if (!m) return;
-    const w = m.querySelector(".word"), head = m.querySelector(".head");
+    const w = m.querySelector(".word"), dz = m.querySelector(".dozer");
     w.innerHTML = [...m.dataset.word].map(c => `<span><i>${c === " " ? "&nbsp;" : c}</i></span>`).join("");
     const L = [...w.children];
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { L.forEach(s => s.classList.add("on")); m.classList.add("static"); return; }
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const moveTo = x => { head.style.transform = `translateX(${x - head.offsetWidth / 2}px)`; };
-    const center = s => {
-      const ls = parseFloat(getComputedStyle(w).letterSpacing) || 0, r = s.firstChild.getBoundingClientRect(), mr = m.getBoundingClientRect();
-      return (r.left - mr.left) + (r.width - ls) / 2;
+    const SPEED = 80, DW = 60;
+    const geo = () => {
+      const mr = m.getBoundingClientRect(), ls = parseFloat(getComputedStyle(w).letterSpacing) || 0;
+      return { W: mr.width, pos: L.map(s => { const r = s.firstChild.getBoundingClientRect(); return { l: r.left - mr.left, r: r.right - mr.left - ls, c: r.left - mr.left + (r.width - ls) / 2 }; }) };
     };
-    const startX = () => center(L[0]) - 26, endX = () => center(L[L.length - 1]) + 16;
+    const dust = x => {
+      for (let k = 0; k < 3; k++) {
+        const d = document.createElement("b"); d.className = "dust";
+        d.style.left = x + "px"; d.style.setProperty("--dx", (k - 1) * 9 + "px"); d.style.animationDelay = k * 40 + "ms";
+        m.appendChild(d); setTimeout(() => d.remove(), 900);
+      }
+    };
+    const place = (x, dir) => { dz.style.transform = `translateX(${x}px) scaleX(${dir})`; };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const drive = (from, to, dir, onStep) => new Promise(res => {
+      let t0 = null;
+      const step = t => {
+        if (t0 === null) t0 = t;
+        const x = from + dir * SPEED * (t - t0) / 1000, done = dir > 0 ? x >= to : x <= to;
+        place(done ? to : x, dir); onStep(done ? to : x);
+        done ? res() : requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
     (async () => {
-      await document.fonts.ready; head.style.transition = "none"; moveTo(startX()); head.offsetWidth; head.style.transition = "";
-      await sleep(1100);
+      await document.fonts.ready; place(-DW - 10, 1); await sleep(900);
       for (;;) {
-        m.classList.add("run");
-        for (const s of L) {
-          moveTo(center(s)); await sleep(300);
-          head.classList.add("firing"); s.classList.add("printing", "on");
-          await sleep(400);
-          head.classList.remove("firing"); s.classList.remove("printing");
-        }
-        moveTo(endX()); await sleep(400);
-        m.classList.remove("run"); m.classList.add("built");
-        await sleep(3400);
-        m.classList.remove("built");
-        for (const s of [...L].reverse()) { s.classList.remove("on"); await sleep(45); }
-        moveTo(startX()); await sleep(1100);
+        let g = geo(); m.classList.add("run");
+        await drive(-DW - 10, g.W + 10, 1, x => L.forEach((s, i) => {
+          if (!s.classList.contains("on") && x + 8 > g.pos[i].c) { s.classList.add("on"); dust(g.pos[i].c); }
+        }));
+        m.classList.remove("run"); m.classList.add("built"); await sleep(2600); m.classList.remove("built");
+        g = geo(); m.classList.add("run");
+        await drive(g.W + 10, -DW - 10, -1, x => L.forEach((s, i) => {
+          if (s.classList.contains("on") && x + 4 < g.pos[i].r) { s.classList.remove("on"); dust(g.pos[i].c); }
+        }));
+        m.classList.remove("run"); await sleep(700);
       }
     })();
   })();
