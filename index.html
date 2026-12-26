@@ -1,152 +1,597 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mikey Sorgeloos – Websites & Automation | Coming soon</title>
-<meta name="description" content="Need a website? I'd love to help you out. Websites and Python automation for small businesses in Belgium. Launching soon.">
-<meta property="og:title" content="Mikey Sorgeloos – Websites & Automation">
-<meta property="og:description" content="Need a website? I'd love to help you out. Launching soon.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0B0D0C">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-</head>
-<body>
-<div class="orbs" aria-hidden="true"></div>
-<main>
-  <div class="frame">
-    <div class="logo in" role="img" aria-label="Mikey Sorgeloos logo"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M112.85 172.88A74 74 0 0 0 145.56 41.69 M112.85 172.88L89.00 188.00 M87.15 172.88A74 74 0 0 1 54.44 41.69 M87.15 172.88L111.00 188.00"/><path d="M93.15 27.78L88.11 26.14M94.65 25.18L90.71 21.64M97.07 23.42L94.92 18.58M100.00 22.80L100.00 17.50M102.93 23.42L105.08 18.58M105.35 25.18L109.29 21.64M106.85 27.78L111.89 26.14" stroke-width="1.5"/></g><path d="M121.14 170.92Q126.19 178.72 135.20 176.41Q130.15 168.60 121.14 170.92ZM128.37 168.35Q136.61 164.53 135.61 155.50Q127.36 159.32 128.37 168.35ZM137.88 163.57Q144.30 169.54 152.00 165.35Q145.58 159.37 137.88 163.57ZM144.26 159.31Q150.90 153.92 147.90 145.91Q141.26 151.29 144.26 159.31ZM152.31 152.34Q159.53 156.30 165.58 150.71Q158.36 146.75 152.31 152.34ZM157.44 146.65Q162.25 140.22 157.68 133.62Q152.87 140.05 157.44 146.65ZM163.54 137.92Q171.01 139.86 175.21 133.40Q167.75 131.46 163.54 137.92ZM167.13 131.14Q170.01 124.22 164.36 119.30Q161.48 126.22 167.13 131.14ZM170.90 121.19Q178.08 121.23 180.40 114.44Q173.22 114.40 170.90 121.19ZM172.71 113.74Q173.73 106.85 167.52 103.70Q166.50 110.59 172.71 113.74ZM173.93 103.16Q180.39 101.57 180.93 94.94Q174.47 96.53 173.93 103.16ZM173.86 95.50Q173.21 89.09 166.94 87.68Q167.58 94.08 173.86 95.50ZM172.45 84.94Q177.85 82.07 176.84 76.03Q171.44 78.91 172.45 84.94ZM170.50 77.53Q168.49 71.98 162.58 72.13Q164.60 77.68 170.50 77.53ZM166.55 67.64Q170.69 63.88 168.44 58.77Q164.30 62.52 166.55 67.64ZM162.84 60.93Q159.83 56.48 154.65 57.93Q157.67 62.38 162.84 60.93ZM156.59 52.32Q159.39 48.10 156.28 44.11Q153.48 48.32 156.59 52.32ZM151.35 46.72Q147.73 43.49 143.53 45.91Q147.15 49.13 151.35 46.72ZM145.56 41.69Q144.19 36.94 139.25 36.77Q140.62 41.52 145.56 41.69ZM78.86 170.92Q69.85 168.60 64.80 176.41Q73.81 178.72 78.86 170.92ZM71.63 168.35Q72.64 159.32 64.39 155.50Q63.39 164.53 71.63 168.35ZM62.12 163.57Q54.42 159.37 48.00 165.35Q55.70 169.54 62.12 163.57ZM55.74 159.31Q58.74 151.29 52.10 145.91Q49.10 153.92 55.74 159.31ZM47.69 152.34Q41.64 146.75 34.42 150.71Q40.47 156.30 47.69 152.34ZM42.56 146.65Q47.13 140.05 42.32 133.62Q37.75 140.22 42.56 146.65ZM36.46 137.92Q32.25 131.46 24.79 133.40Q28.99 139.86 36.46 137.92ZM32.87 131.14Q38.52 126.22 35.64 119.30Q29.99 124.22 32.87 131.14ZM29.10 121.19Q26.78 114.40 19.60 114.44Q21.92 121.23 29.10 121.19ZM27.29 113.74Q33.50 110.59 32.48 103.70Q26.27 106.85 27.29 113.74ZM26.07 103.16Q25.53 96.53 19.07 94.94Q19.61 101.57 26.07 103.16ZM26.14 95.50Q32.42 94.08 33.06 87.68Q26.79 89.09 26.14 95.50ZM27.55 84.94Q28.56 78.91 23.16 76.03Q22.15 82.07 27.55 84.94ZM29.50 77.53Q35.40 77.68 37.42 72.13Q31.51 71.98 29.50 77.53ZM33.45 67.64Q35.70 62.52 31.56 58.77Q29.31 63.88 33.45 67.64ZM37.16 60.93Q42.33 62.38 45.35 57.93Q40.17 56.48 37.16 60.93ZM43.41 52.32Q46.52 48.32 43.72 44.11Q40.61 48.10 43.41 52.32ZM48.65 46.72Q52.85 49.13 56.47 45.91Q52.27 43.49 48.65 46.72ZM54.44 41.69Q59.38 41.52 60.75 36.77Q55.81 36.94 54.44 41.69Z" fill="currentColor"/><circle cx="100.00" cy="30.00" r="4.2" fill="currentColor"/><text x="100" y="129" text-anchor="middle" font-family="Cinzel, 'Trajan Pro', 'Times New Roman', serif" font-weight="500" font-size="84" fill="currentColor">M</text></svg></div>
-    <div class="name in" style="--d:120ms">MIKEY SORGELOOS</div>
-    <div class="sub in" style="--d:200ms">Websites &amp; automation</div>
-
-    <div class="machine in" style="--d:300ms" data-word="MAINTENANCE" role="img" aria-label="Under maintenance">
-      <span class="word" aria-hidden="true">MAINTENANCE</span>
-      <span class="dozer" aria-hidden="true">
-        <span class="puff"></span><span class="puff p2"></span>
-        <svg viewBox="0 0 60 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
-          <g class="bob">
-            <path d="M6 24V15h28v9" fill="#0B0D0C"/>
-            <path d="M10 15V5h14l4 10" fill="#0B0D0C"/>
-            <path d="M13 12.5V8h8.5l2 4.5z" stroke-width="1"/>
-            <path d="M31 15V9" stroke-width="2"/>
-            <path d="M34 19l9 2.5M34 23l9 3"/>
-            <path d="M44 12c5 5 5 16 0 21" stroke-width="2.4"/>
-            <path class="pile" d="M47 33q2-5 5-3.5q3-2.5 6.5 3.5z" fill="currentColor" stroke="none"/>
-          </g>
-          <rect class="track" x="3" y="24.5" width="32" height="8.5" rx="4.25"/>
-          <circle cx="8" cy="28.75" r="2.3"/><circle cx="19" cy="28.75" r="1.8"/><circle cx="30" cy="28.75" r="2.3"/>
-        </svg>
-      </span>
-    </div>
-    <h1 class="in" style="--d:380ms"><span>Need a website?</span> <span>I'd love to help you out.</span></h1>
-    <p class="lead in" style="--d:460ms">My new website is almost ready. I build websites and Python automation for small businesses, clubs and freelancers in Belgium.</p>
-
-    <div class="rule in" style="--d:520ms" aria-hidden="true"><i></i></div>
-    <div class="services in" style="--d:560ms"><span>WEBSITES</span><span>AUTOMATION</span><span>MAINTENANCE</span></div>
-
-    <form class="in" style="--d:640ms" action="https://formspree.io/f/xoejgzpo" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="New subscriber – coming soon page">
-      <input type="hidden" name="source" value="Coming soon page">
-      <label class="sr" for="email">Email address</label>
-      <div class="field">
-        <input id="email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
-        <button class="btn" type="submit">NOTIFY ME</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mikey Sorgeloos – Websites & Automation</title>
+    <meta name="description" content="Affordable websites and smart Python automation for small businesses, clubs and freelancers in Belgium." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Space+Grotesk:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="#top" class="logo">Mikey<span>Sorgeloos</span></a>
+        <div class="nav-right">
+          <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#about">About me</a></li>
+          </ul>
+          <a href="#contact" data-tab="message" class="nav-cta">Contact</a>
+        </div>
+        <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      </nav>
+      <div class="mobile-menu">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About me</a>
+        <a href="#contact">Contact</a>
       </div>
-      <p class="note" id="note" aria-live="polite">Be the first to know when it goes live.</p>
-      <p class="done" role="status">Thank you! I'll let you know when it's live.</p>
-    </form>
+      <div class="progress"></div>
+    </header>
 
-    <nav class="socials in" style="--d:720ms" aria-label="Social media">
-      <a href="https://www.linkedin.com/in/mikey-sorgeloos-bb8954358/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.35h-4v-4.75c0-1.13-.02-2.6-1.58-2.6-1.59 0-1.83 1.24-1.83 2.52v4.83h-4z"/></svg></a>
-      <a href="https://github.com/MikeySOR" target="_blank" rel="noopener" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-      <a href="https://www.instagram.com/mikey.sorgeloos/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
-    </nav>
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="tag reveal"><span class="dot"></span>Websites &amp; automation · Belgium</div>
+          <h1>
+            <span class="reveal" style="--d: 80ms">A website that works.</span>
+            <span class="reveal" style="--d: 180ms"><em>Automation</em> <span class="dim">that saves you time.</span></span>
+          </h1>
+          <div class="hero-bottom reveal" style="--d: 300ms">
+            <p>I build websites and Python scripts to help make your work a little easier. Whether you need a simple website or want to automate repetitive tasks.</p>
+            <div class="hero-actions">
+              <a href="#contact" data-tab="plan" class="btn btn-primary">Get a free quote <span>→</span></a>
+              <a href="#services" class="btn btn-ghost">View my services</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Custom websites</span><i></i><span>Python automation</span><i></i><span>Responsive design</span><i></i><span>Excel &amp; CSV processing</span><i></i><span>SEO-friendly</span><i></i><span>Automated reports</span><i></i><span>Maintenance &amp; updates</span><i></i><span>HTML · CSS · JavaScript</span><i></i>
+          </div>
+          <div class="marquee-group">
+            <span>Custom websites</span><i></i><span>Python automation</span><i></i><span>Responsive design</span><i></i><span>Excel &amp; CSV processing</span><i></i><span>SEO-friendly</span><i></i><span>Automated reports</span><i></i><span>Maintenance &amp; updates</span><i></i><span>HTML · CSS · JavaScript</span><i></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <section id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">01 — Services</div>
+              <h2>What I can do for you</h2>
+            </div>
+            <p>Ideal for small businesses, clubs and freelancers who want to grow online.</p>
+          </div>
+          <div class="grid">
+            <div class="card reveal">
+              <div class="card-num">/01</div>
+              <h3>Custom websites</h3>
+              <p>A professional site that looks great on phone, tablet and desktop.</p>
+              <ul class="list">
+                <li>Responsive design</li>
+                <li>Contact form</li>
+                <li>Fast and SEO-friendly</li>
+              </ul>
+            </div>
+            <div class="card reveal" style="--d: 100ms">
+              <div class="card-num">/02</div>
+              <h3>Python automation</h3>
+              <p>Let the computer handle the repetitive work so you can focus on your business.</p>
+              <ul class="list">
+                <li>Processing Excel and CSV files</li>
+                <li>Automated reports and emails</li>
+                <li>Collecting and organising data</li>
+              </ul>
+            </div>
+            <div class="card reveal" style="--d: 200ms">
+              <div class="card-num">/03</div>
+              <h3>Maintenance &amp; updates</h3>
+              <p>Updating, improving or speeding up your existing website.</p>
+              <ul class="list">
+                <li>Changing text and photos</li>
+                <li>Adding new pages</li>
+                <li>Fixing small bugs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works" class="alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">02 — Process</div>
+              <h2>How we work together</h2>
+            </div>
+            <p>Clear and simple, from first conversation to delivery.</p>
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <div class="step-top"><span class="step-num">1</span><span class="step-line"></span></div>
+              <h3>Introduction</h3>
+              <p>We discuss what you need. Free and without obligation.</p>
+            </div>
+            <div class="step reveal" style="--d: 120ms">
+              <div class="step-top"><span class="step-num">2</span><span class="step-line"></span></div>
+              <h3>Proposal</h3>
+              <p>You receive a clear quote with price and timeline.</p>
+            </div>
+            <div class="step reveal" style="--d: 240ms">
+              <div class="step-top"><span class="step-num">3</span><span class="step-line"></span></div>
+              <h3>Building</h3>
+              <p>I build it and you see the progress along the way.</p>
+            </div>
+            <div class="step reveal" style="--d: 360ms">
+              <div class="step-top"><span class="step-num">4</span><span class="step-line"></span></div>
+              <h3>Delivery</h3>
+              <p>Your project goes live, including a short walkthrough.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING — TIP: adjust these prices to what you think is fair -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">03 — Pricing</div>
+              <h2>Packages</h2>
+            </div>
+            <p>Transparent starting prices. Every project gets a custom quote.</p>
+          </div>
+          <div class="grid">
+            <div class="card price-card reveal">
+              <h3>Starter</h3>
+              <div class="price">from <strong>€350</strong></div>
+              <ul class="list">
+                <li>One-page website</li>
+                <li>Mobile-friendly</li>
+                <li>Contact form</li>
+              </ul>
+              <a href="#contact" data-tab="plan" class="btn btn-ghost">Request a quote</a>
+            </div>
+            <div class="card price-card featured reveal" style="--d: 100ms">
+              <span class="badge">Popular</span>
+              <h3>Business</h3>
+              <div class="price">from <strong>€750</strong></div>
+              <ul class="list">
+                <li>Website up to 5 pages</li>
+                <li>Basic SEO</li>
+                <li>1 month of free changes</li>
+              </ul>
+              <a href="#contact" data-tab="plan" class="btn btn-primary">Request a quote</a>
+            </div>
+            <div class="card price-card reveal" style="--d: 200ms">
+              <h3>Automation</h3>
+              <div class="price">from <strong>€150</strong> / script</div>
+              <ul class="list">
+                <li>Analysis of your workflow</li>
+                <li>Custom Python script</li>
+                <li>Manual included</li>
+              </ul>
+              <a href="#contact" data-tab="plan" class="btn btn-ghost">Request a quote</a>
+            </div>
+          </div>
+          <p class="note reveal">Hosting and domain name are not included, but I'm happy to help you choose.</p>
+        </div>
+      </section>
+
+      <!-- ABOUT ME -->
+      <section id="about" class="alt">
+        <div class="container split">
+          <div class="avatar-wrap reveal">
+            <div class="avatar">
+              <img src="photos/Pasfoto.jpg" alt="Photo of Mikey Sorgeloos" />
+              <div class="avatar-shine"></div>
+              <div class="avatar-scan"></div>
+            </div>
+          </div>
+          <div class="about reveal" style="--d: 120ms">
+            <div class="eyebrow">04 — About me</div>
+            <h2>Hi, I'm <span class="mikey" aria-label="Mikey"><span class="l" style="--i: 0"><span>M</span></span><span class="l" style="--i: 1"><span>i</span></span><span class="l" style="--i: 2"><span>k</span></span><span class="l" style="--i: 3"><span>e</span></span><span class="l" style="--i: 4"><span>y</span></span></span>.</h2>
+            <p>My name is Mikey Sorgeloos, and I build websites and Python automation for small businesses, clubs and freelancers. I chose IT because I enjoy solving problems with technology. I've earned certifications in Python and build websites using HTML, CSS and JavaScript. Alongside my full-time job, I run this small business, so you get personal follow-up, clear agreements and a fair price.</p>
+            <div class="skills">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Automation</span>
+            </div>
+            <div class="socials">
+              <div class="socials-label">Find me online</div>
+              <div class="socials-grid">
+                <a href="https://www.linkedin.com/in/mikey-sorgeloos-bb8954358/" target="_blank" rel="noopener" class="social" aria-label="LinkedIn">
+                  <span class="social-fill"></span><span class="social-laser"></span>
+                  <div class="social-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.35h-4v-4.75c0-1.13-.02-2.6-1.58-2.6-1.59 0-1.83 1.24-1.83 2.52v4.83h-4z"></path></svg><span class="social-arrow">↗</span></div>
+                  <div class="social-text"><strong>LinkedIn</strong><small>in/mikey-sorgeloos</small></div>
+                </a>
+                <a href="https://github.com/MikeySOR" target="_blank" rel="noopener" class="social" aria-label="GitHub">
+                  <span class="social-fill"></span><span class="social-laser"></span>
+                  <div class="social-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg><span class="social-arrow">↗</span></div>
+                  <div class="social-text"><strong>GitHub</strong><small>@MikeySOR</small></div>
+                </a>
+                <a href="https://www.instagram.com/mikey.sorgeloos/" target="_blank" rel="noopener" class="social" aria-label="Instagram">
+                  <span class="social-fill"></span><span class="social-laser"></span>
+                  <div class="social-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg><span class="social-arrow">↗</span></div>
+                  <div class="social-text"><strong>Instagram</strong><small>@mikey.sorgeloos</small></div>
+                </a>
+              </div>
+            </div>
+            <!-- GAME -->
+            <div class="game-block">
+              <div class="socials-label">Something I built</div>
+              <a href="m-pong/index.html" target="_blank" rel="noopener" class="game-card" aria-label="Play M-Pong in a new tab">
+                <span class="game-scan" aria-hidden="true"></span>
+                <span class="game-thumb"><img src="m-pong/background.jpg" alt="" /><span class="game-play" aria-hidden="true">▶ PLAY</span></span>
+                <span class="game-text"><span class="game-title">M-Pong</span><span class="game-sub">Python game · play in your browser</span></span>
+                <span class="game-court" aria-hidden="true"><i class="gc-p gc-l"></i><i class="gc-b"></i><i class="gc-p gc-r"></i></span>
+                <span class="game-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO: add your own projects here later -->
+
+      <!-- SLOGAN (wave in, then disappears) -->
+      <div id="contact" class="slogan" data-slogan aria-label="Turning Your Business Goals Into Digital Reality.">
+        <p class="slogan-text" aria-hidden="true"></p>
+      </div>
+
+      <!-- CONTACT -->
+      <section class="contact-section">
+        <div class="container split contact">
+          <div class="reveal">
+            <div class="eyebrow">05 — Contact</div>
+            <h2>Let's talk.</h2>
+            <p class="contact-intro">Tell me briefly about your project, or plan your website in 2 minutes. I'll reply within 48 hours.</p>
+            <div class="contact-meta">
+              <div><small>Based in</small><span>Belgium</span></div>
+              <div><small>Local time</small><span id="clock">--:--</span></div>
+            </div>
+          </div>
+          <div class="cf-card reveal" style="--d: 120ms" id="contact-card">
+
+            <!-- 1. Message (default) -->
+            <div class="cf-view" data-view="message">
+              <form id="message-form" class="cf-form" action="https://formspree.io/f/xoejgzpo" method="POST" novalidate>
+                <div class="form-row">
+                  <label><span>Name <em class="req" aria-hidden="true">*</em></span><input type="text" name="name" autocomplete="name" required aria-required="true" /></label>
+                  <label><span>Email <em class="req" aria-hidden="true">*</em></span><input type="email" name="email" autocomplete="email" required aria-required="true" /></label>
+                </div>
+                <label>How can I help?
+                  <select name="service">
+                    <option>New website</option>
+                    <option>Automation</option>
+                    <option>Maintaining an existing website</option>
+                    <option>Something else</option>
+                  </select>
+                </label>
+                <label><span>Message <span class="opt-tag">optional</span></span><textarea name="message"></textarea></label>
+                <details class="cf-extra" id="cf-extra">
+                  <summary>
+                    <span class="cf-extra-icon" aria-hidden="true">+</span>
+                    <span class="cf-extra-text"><b>Add details about your website</b><small>Optional · helps me give you a better first idea</small></span>
+                  </summary>
+                  <div class="cf-extra-body">
+                    <div class="q">
+                      <p class="q-title">Size</p>
+                      <div class="opts">
+                        <label class="opt chip"><input type="radio" name="x_size" value="1 page" /><span>1 page</span></label>
+                        <label class="opt chip"><input type="radio" name="x_size" value="2–5 pages" /><span>2–5 pages</span></label>
+                        <label class="opt chip"><input type="radio" name="x_size" value="6+ pages" /><span>6+ pages</span></label>
+                      </div>
+                    </div>
+                    <div class="q">
+                      <p class="q-title">Must-haves</p>
+                      <div class="opts">
+                        <label class="opt chip"><input type="checkbox" name="x_features" value="Contact form" /><span>Contact form</span></label>
+                        <label class="opt chip"><input type="checkbox" name="x_features" value="Booking" /><span>Booking</span></label>
+                        <label class="opt chip"><input type="checkbox" name="x_features" value="Webshop" /><span>Webshop</span></label>
+                        <label class="opt chip"><input type="checkbox" name="x_features" value="Photo gallery" /><span>Photo gallery</span></label>
+                        <label class="opt chip"><input type="checkbox" name="x_features" value="Google Maps" /><span>Google Maps</span></label>
+                        <label class="opt chip"><input type="checkbox" name="x_features" value="Multiple languages" /><span>Multiple languages</span></label>
+                      </div>
+                    </div>
+                    <div class="q">
+                      <p class="q-title">Style</p>
+                      <div class="opts">
+                        <label class="opt chip"><input type="radio" name="x_style" value="Modern & minimal" /><span><i class="dot-sw" style="--a:#f4f4f2;--b:#1c1c1c"></i>Modern</span></label>
+                        <label class="opt chip"><input type="radio" name="x_style" value="Classic & elegant" /><span><i class="dot-sw" style="--a:#16402C;--b:#e9e2cf"></i>Classic</span></label>
+                        <label class="opt chip"><input type="radio" name="x_style" value="Bold & colourful" /><span><i class="dot-sw" style="--a:#ff5a36;--b:#2d3cff"></i>Bold</span></label>
+                        <label class="opt chip"><input type="radio" name="x_style" value="Warm & friendly" /><span><i class="dot-sw" style="--a:#e9a86b;--b:#fff4e6"></i>Warm</span></label>
+                        <label class="opt chip"><input type="radio" name="x_style" value="Dark & techy" /><span><i class="dot-sw" style="--a:#0e1013;--b:#4ade80"></i>Dark</span></label>
+                      </div>
+                    </div>
+                    <label>When?
+                        <select name="x_when">
+                          <option value="">Choose…</option>
+                          <option>As soon as possible</option>
+                          <option>Within 1 month</option>
+                          <option>In 1–3 months</option>
+                          <option>No rush</option>
+                        </select>
+                      </label>
+                  </div>
+                </details>
+                <div class="plan-nav"><button type="submit" class="btn btn-primary" id="message-send">Send message <span>→</span></button></div>
+                <p class="plan-error" id="message-error" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <!-- Success -->
+            <div class="success" id="cf-success" aria-live="polite">
+              <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><circle data-ring cx="36" cy="36" r="34" stroke="#4ade80" stroke-width="2" stroke-dasharray="214" stroke-dashoffset="214" transform="rotate(-90 36 36)"></circle><path data-check d="M23 37l9 9 17-19" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"></path></svg>
+              <h3 id="cf-success-title">Thank you!</h3>
+              <p id="cf-success-text">I'll get back to you within 48 hours.</p>
+              <button type="button" class="btn btn-ghost" id="cf-again">Back to the start</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-bar">
+    <div class="fb-side fb-left"><span>© <span id="year"></span> Mikey Sorgeloos</span><svg class="fb-bend" viewBox="0 0 28 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11 C 14 11 14 1 28 1" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+    <a href="#top" class="footer-logo" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M112.85 172.88A74 74 0 0 0 145.56 41.69 M112.85 172.88L89.00 188.00 M87.15 172.88A74 74 0 0 1 54.44 41.69 M87.15 172.88L111.00 188.00"/><path d="M93.15 27.78L88.11 26.14M94.65 25.18L90.71 21.64M97.07 23.42L94.92 18.58M100.00 22.80L100.00 17.50M102.93 23.42L105.08 18.58M105.35 25.18L109.29 21.64M106.85 27.78L111.89 26.14" stroke-width="1.5"/></g><path d="M121.14 170.92Q126.19 178.72 135.20 176.41Q130.15 168.60 121.14 170.92ZM128.37 168.35Q136.61 164.53 135.61 155.50Q127.36 159.32 128.37 168.35ZM137.88 163.57Q144.30 169.54 152.00 165.35Q145.58 159.37 137.88 163.57ZM144.26 159.31Q150.90 153.92 147.90 145.91Q141.26 151.29 144.26 159.31ZM152.31 152.34Q159.53 156.30 165.58 150.71Q158.36 146.75 152.31 152.34ZM157.44 146.65Q162.25 140.22 157.68 133.62Q152.87 140.05 157.44 146.65ZM163.54 137.92Q171.01 139.86 175.21 133.40Q167.75 131.46 163.54 137.92ZM167.13 131.14Q170.01 124.22 164.36 119.30Q161.48 126.22 167.13 131.14ZM170.90 121.19Q178.08 121.23 180.40 114.44Q173.22 114.40 170.90 121.19ZM172.71 113.74Q173.73 106.85 167.52 103.70Q166.50 110.59 172.71 113.74ZM173.93 103.16Q180.39 101.57 180.93 94.94Q174.47 96.53 173.93 103.16ZM173.86 95.50Q173.21 89.09 166.94 87.68Q167.58 94.08 173.86 95.50ZM172.45 84.94Q177.85 82.07 176.84 76.03Q171.44 78.91 172.45 84.94ZM170.50 77.53Q168.49 71.98 162.58 72.13Q164.60 77.68 170.50 77.53ZM166.55 67.64Q170.69 63.88 168.44 58.77Q164.30 62.52 166.55 67.64ZM162.84 60.93Q159.83 56.48 154.65 57.93Q157.67 62.38 162.84 60.93ZM156.59 52.32Q159.39 48.10 156.28 44.11Q153.48 48.32 156.59 52.32ZM151.35 46.72Q147.73 43.49 143.53 45.91Q147.15 49.13 151.35 46.72ZM145.56 41.69Q144.19 36.94 139.25 36.77Q140.62 41.52 145.56 41.69ZM78.86 170.92Q69.85 168.60 64.80 176.41Q73.81 178.72 78.86 170.92ZM71.63 168.35Q72.64 159.32 64.39 155.50Q63.39 164.53 71.63 168.35ZM62.12 163.57Q54.42 159.37 48.00 165.35Q55.70 169.54 62.12 163.57ZM55.74 159.31Q58.74 151.29 52.10 145.91Q49.10 153.92 55.74 159.31ZM47.69 152.34Q41.64 146.75 34.42 150.71Q40.47 156.30 47.69 152.34ZM42.56 146.65Q47.13 140.05 42.32 133.62Q37.75 140.22 42.56 146.65ZM36.46 137.92Q32.25 131.46 24.79 133.40Q28.99 139.86 36.46 137.92ZM32.87 131.14Q38.52 126.22 35.64 119.30Q29.99 124.22 32.87 131.14ZM29.10 121.19Q26.78 114.40 19.60 114.44Q21.92 121.23 29.10 121.19ZM27.29 113.74Q33.50 110.59 32.48 103.70Q26.27 106.85 27.29 113.74ZM26.07 103.16Q25.53 96.53 19.07 94.94Q19.61 101.57 26.07 103.16ZM26.14 95.50Q32.42 94.08 33.06 87.68Q26.79 89.09 26.14 95.50ZM27.55 84.94Q28.56 78.91 23.16 76.03Q22.15 82.07 27.55 84.94ZM29.50 77.53Q35.40 77.68 37.42 72.13Q31.51 71.98 29.50 77.53ZM33.45 67.64Q35.70 62.52 31.56 58.77Q29.31 63.88 33.45 67.64ZM37.16 60.93Q42.33 62.38 45.35 57.93Q40.17 56.48 37.16 60.93ZM43.41 52.32Q46.52 48.32 43.72 44.11Q40.61 48.10 43.41 52.32ZM48.65 46.72Q52.85 49.13 56.47 45.91Q52.27 43.49 48.65 46.72ZM54.44 41.69Q59.38 41.52 60.75 36.77Q55.81 36.94 54.44 41.69Z" fill="currentColor"/><circle cx="100.00" cy="30.00" r="4.2" fill="currentColor"/><text x="100" y="129" text-anchor="middle" font-family="Cinzel, 'Trajan Pro', 'Times New Roman', serif" font-weight="500" font-size="84" fill="currentColor">M</text></svg></a>
+    <div class="fb-side fb-right"><svg class="fb-bend" viewBox="0 0 28 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 11 C 14 11 14 1 28 1" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span>Company number: coming soon</span></div>
   </div>
-</main>
+    </footer>
 
-<footer><span>© <span id="year">2026</span> MIKEY SORGELOOS</span><span>BELGIUM</span></footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
 
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-  const form = document.querySelector("form"), email = document.getElementById("email"), note = document.getElementById("note"), btn = form.querySelector(".btn"), okText = note.textContent;
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-      note.textContent = "Please enter a valid email address."; note.classList.add("err"); email.focus(); return;
-    }
-    note.classList.remove("err"); note.textContent = "Sending…"; btn.disabled = true;
-    try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("failed");
-      form.classList.add("sent");
-    } catch (err) {
-      note.textContent = "Something went wrong. Please try again in a moment."; note.classList.add("err");
-    } finally { btn.disabled = false; }
-  });
-  email.addEventListener("input", () => { if (note.classList.contains("err")) { note.classList.remove("err"); note.textContent = okText; } });
-  /* floating circles in the background */
-  (() => {
-    const box = document.querySelector(".orbs"); if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const n = innerWidth < 600 ? 10 : 16, r = (a, b) => a + Math.random() * (b - a);
-    for (let i = 0; i < n; i++) {
-      const o = document.createElement("span"), size = Math.round(r(10, i % 4 === 0 ? 150 : 70)), dur = r(22, 46);
-      o.className = "orb " + (i % 3 === 0 ? "dot" : "ring");
-      o.style.cssText = `width:${size}px;height:${size}px;left:${r(-5, 100)}%;--dx:${r(-80, 80)}px;--o:${r(.25, .7).toFixed(2)};animation-duration:${dur}s;animation-delay:${-r(0, dur)}s`;
-      box.appendChild(o);
-    }
-  })();
-
-  /* little bulldozer that builds the word */
-  (() => {
-    const m = document.querySelector(".machine"); if (!m) return;
-    const w = m.querySelector(".word"), dz = m.querySelector(".dozer");
-    w.innerHTML = [...m.dataset.word].map(c => `<span><i>${c === " " ? "&nbsp;" : c}</i></span>`).join("");
-    const L = [...w.children];
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { L.forEach(s => s.classList.add("on")); m.classList.add("static"); return; }
-    const SPEED = 80, DW = 60;
-    const geo = () => {
-      const mr = m.getBoundingClientRect(), ls = parseFloat(getComputedStyle(w).letterSpacing) || 0;
-      return { W: mr.width, pos: L.map(s => { const r = s.firstChild.getBoundingClientRect(); return { l: r.left - mr.left, r: r.right - mr.left - ls, c: r.left - mr.left + (r.width - ls) / 2 }; }) };
-    };
-    const dust = x => {
-      for (let k = 0; k < 3; k++) {
-        const d = document.createElement("b"); d.className = "dust";
-        d.style.left = x + "px"; d.style.setProperty("--dx", (k - 1) * 9 + "px"); d.style.animationDelay = k * 40 + "ms";
-        m.appendChild(d); setTimeout(() => d.remove(), 900);
-      }
-    };
-    const place = (x, dir) => { dz.style.transform = `translateX(${x}px) scaleX(${dir})`; };
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const drive = (from, to, dir, onStep) => new Promise(res => {
-      let t0 = null;
-      const step = t => {
-        if (t0 === null) t0 = t;
-        const x = from + dir * SPEED * (t - t0) / 1000, done = dir > 0 ? x >= to : x <= to;
-        place(done ? to : x, dir); onStep(done ? to : x);
-        done ? res() : requestAnimationFrame(step);
+      // Live local time (Belgium)
+      const clock = document.getElementById("clock");
+      const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Brussels", hour: "2-digit", minute: "2-digit" });
+      const tickClock = () => {
+        const [hh, mm] = fmt.format(new Date()).split(":");
+        const on = new Date().getSeconds() % 2 === 0;
+        clock.innerHTML = hh + '<span class="colon" style="opacity:' + (on ? 1 : 0.25) + '">:</span>' + mm;
       };
-      requestAnimationFrame(step);
-    });
-    (async () => {
-      await document.fonts.ready; place(-DW - 10, 1); await sleep(900);
-      for (;;) {
-        let g = geo(); m.classList.add("run");
-        await drive(-DW - 10, g.W + 10, 1, x => L.forEach((s, i) => {
-          if (!s.classList.contains("on") && x + 8 > g.pos[i].c) { s.classList.add("on"); dust(g.pos[i].c); }
-        }));
-        m.classList.remove("run"); m.classList.add("built"); await sleep(2600); m.classList.remove("built");
-        g = geo(); m.classList.add("run");
-        await drive(g.W + 10, -DW - 10, -1, x => L.forEach((s, i) => {
-          if (s.classList.contains("on") && x + 4 < g.pos[i].r) { s.classList.remove("on"); dust(g.pos[i].c); }
-        }));
-        m.classList.remove("run"); await sleep(700);
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      // Green burst effect (used after sending a form)
+      const burst = el => {
+          const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          const colors = ['#4ade80', '#22c55e', '#86efac', '#bbf7d0', '#16a34a'];
+          const wave = document.createElement('span');
+          wave.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #4ade80;pointer-events:none;z-index:100';
+          document.body.appendChild(wave);
+          wave.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(16)', opacity: 0 }], { duration: 750, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => wave.remove();
+          for (let i = 0; i < 46; i++) {
+            const p = document.createElement('span'), s = 4 + Math.random() * 7, round = Math.random() < 0.5;
+            p.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + (round ? s : s * 0.45) + 'px;margin:' + (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px;background:' + colors[i % 5] + ';border-radius:' + (round ? '50%' : '1px') + ';pointer-events:none;z-index:100;box-shadow:0 0 8px rgba(74,222,128,.6)';
+            document.body.appendChild(p);
+            const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 180, dx = Math.cos(a) * d, dy = Math.sin(a) * d, rot = (Math.random() - 0.5) * 720;
+            p.animate([
+              { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
+              { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot / 2 + 'deg) scale(1)', opacity: 1, offset: 0.6 },
+              { transform: 'translate(' + dx * 1.1 + 'px,' + (dy + 70) + 'px) rotate(' + rot + 'deg) scale(.3)', opacity: 0 }
+            ], { duration: 900 + Math.random() * 700, easing: 'cubic-bezier(.15,.75,.3,1)' }).onfinish = () => p.remove();
+          }
+        };
+      window.siteBurst = burst;
+
+      // Contact card: choose → meeting or website planner
+      const cfCard = document.getElementById('contact-card');
+      if (cfCard) {
+        const views = [...cfCard.querySelectorAll('.cf-view')];
+        const success = document.getElementById('cf-success');
+        const openView = (name, focus) => {
+          views.forEach((v) => {
+            const on = v.dataset.view === name;
+            v.hidden = !on;
+            v.classList.toggle('enter', on);
+          });
+          if (focus) {
+            const first = cfCard.querySelector('.cf-view[data-view="' + name + '"] input, .cf-view[data-view="' + name + '"] .cf-switch');
+            if (first) first.focus({ preventScroll: true });
+          }
+        };
+        cfCard.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openView(b.dataset.open, true)));
+        document.querySelectorAll('a[data-tab]').forEach((a) => a.addEventListener('click', () => { const x = document.getElementById('cf-extra'); if (x && a.dataset.tab === 'plan') x.open = true; }));
+
+        const isMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        const showSuccess = (title, text) => {
+          document.getElementById('cf-success-title').textContent = title;
+          document.getElementById('cf-success-text').textContent = text;
+          success.classList.add('show');
+          success.querySelector('[data-ring]').animate([{ strokeDashoffset: 214 }, { strokeDashoffset: 0 }], { duration: 700, delay: 150, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'both' });
+          success.querySelector('[data-check]').animate([{ strokeDashoffset: 40 }, { strokeDashoffset: 0 }], { duration: 450, delay: 650, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'both' });
+        };
+        const sendForm = async (form, btn, errEl, data, title, text) => {
+          btn.disabled = true; btn.style.opacity = '.6'; errEl.textContent = '';
+          try {
+            const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+            if (!res.ok) throw new Error('send failed');
+            if (window.siteBurst) window.siteBurst(btn);
+            setTimeout(() => { showSuccess(title, text); form.reset(); }, 300);
+            return true;
+          } catch (x) {
+            errEl.textContent = 'Something went wrong. Please try again in a moment.';
+            return false;
+          } finally { btn.disabled = false; btn.style.opacity = ''; }
+        };
+        document.getElementById('cf-again').addEventListener('click', () => {
+          success.classList.remove('show');
+          success.querySelectorAll('[data-ring],[data-check]').forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
+          if (window.resetPlan) window.resetPlan();
+          openView('message', true);
+        });
+
+        // Message form
+        const msg = document.getElementById('message-form');
+        msg.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const f = msg.elements, err = document.getElementById('message-error');
+          const v = (n) => (f[n].value || '').trim();
+          if (!v('name')) { err.textContent = 'Please enter your name.'; f.name.focus(); return; }
+          if (!isMail(v('email'))) { err.textContent = 'Please enter a valid email address.'; f.email.focus(); return; }
+          const pick = (n) => (msg.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
+          const many = (n) => [...msg.querySelectorAll('input[name="' + n + '"]:checked')].map((c) => c.value).join(', ');
+          const idea = [['Size', pick('x_size')], ['Must-haves', many('x_features')], ['Style', pick('x_style')], ['When', v('x_when')]].filter((r) => r[1]);
+          const data = new FormData();
+          data.append('name', v('name'));
+          data.append('email', v('email'));
+          data.append('service', v('service'));
+          data.append('message', v('message') || '—');
+          if (idea.length) data.append('website_idea', ['WEBSITE IDEA', '------------'].concat(idea.map((r) => (r[0] + ':').padEnd(12) + r[1])).join('\n'));
+          data.append('_subject', 'New message – ' + v('name') + ' (' + v('service') + ')');
+          sendForm(msg, document.getElementById('message-send'), err, data, 'Message sent!', "Thanks for reaching out. I'll get back to you within 48 hours.");
+        });
       }
-    })();
-  })();
-</script>
-</body>
+
+      // Slogan: slowly passes by while scrolling, then fades away
+      const sloganWords = [["Turning","w"],["Your","w"],["Business","w"],["Goals","w"],["Into","g"],["Digital","g"],["Reality.","g"]];
+      document.querySelector(".slogan-text").innerHTML = sloganWords
+        .map(([w, t]) => '<span class="sw ' + t + '">' + w.split("").map((ch) => '<span data-sl="' + t + '">' + ch + "</span>").join("") + "</span>")
+        .join("");
+      const sloganWrap = document.querySelector('[data-slogan]');
+      if (sloganWrap) {
+        const letters = [...sloganWrap.querySelectorAll('[data-sl]')];
+        if (!(window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          let anims = [], timer;
+          letters.forEach(l => { l.style.opacity = '0'; });
+          const stop = () => { anims.forEach(a => a.cancel()); anims = []; clearTimeout(timer); };
+          const run = () => {
+            stop();
+            letters.forEach((l, i) => {
+              const white = l.dataset.sl === 'w';
+              anims.push(l.animate([
+                { opacity: 0, transform: 'translateY(.8em) scale(.85)', filter: 'blur(6px)' },
+                { opacity: 1, transform: 'translateY(-.18em) scale(1.05)', filter: 'blur(0)', color: white ? '#4ade80' : '#bbf7d0', offset: 0.5 },
+                { opacity: 1, transform: 'none', filter: 'blur(0)' }
+              ], { duration: 1000, delay: i * 40, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }));
+            });
+            timer = setTimeout(() => {
+              letters.forEach((l, i) => anims.push(l.animate([
+                { opacity: 1, transform: 'none', filter: 'blur(0)' },
+                { opacity: 0, transform: 'translateY(-.7em)', filter: 'blur(6px)' }
+              ], { duration: 800, delay: i * 32, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' })));
+            }, letters.length * 40 + 1000 + 2400);
+          };
+          new IntersectionObserver(en => en.forEach(e => e.isIntersecting ? run() : stop()), { threshold: 0.6 }).observe(sloganWrap);
+        }
+      }
+
+      // Mobile menu
+      const btn = document.querySelector(".menu-btn");
+      const menu = document.querySelector(".mobile-menu");
+      btn.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        btn.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open);
+      });
+      menu.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          menu.classList.remove("open");
+          btn.classList.remove("open");
+          btn.setAttribute("aria-expanded", false);
+        }),
+      );
+
+      // Scroll progress bar
+      const bar = document.querySelector(".progress");
+      const onScroll = () => {
+        const d = document.documentElement;
+        const p = d.scrollTop / (d.scrollHeight - d.clientHeight || 1);
+        bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Cursor spotlight on cards + hero glow
+      const cards = document.querySelectorAll(".card");
+      let mouse = null;
+      window.addEventListener("pointermove", (e) => {
+        mouse = { x: e.clientX, y: e.clientY };
+        cards.forEach((c) => {
+          const r = c.getBoundingClientRect();
+          c.style.setProperty("--mx", e.clientX - r.left + "px");
+          c.style.setProperty("--my", e.clientY - r.top + "px");
+        });
+      }, { passive: true });
+
+      const glow = document.querySelector(".hero-glow");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let gx = null, gy = null;
+        const tick = () => {
+          const r = glow.parentElement.getBoundingClientRect();
+          const tx = mouse ? mouse.x - r.left : r.width * 0.72;
+          const ty = mouse ? mouse.y - r.top : r.height * 0.35;
+          if (gx === null) { gx = tx; gy = ty; }
+          gx += (tx - gx) * 0.05;
+          gy += (ty - gy) * 0.05;
+          glow.style.transform = "translate(" + gx + "px," + gy + "px)";
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }
+
+      // About me photo: green wipe reveal + 3D tilt
+      const wrap = document.querySelector(".avatar-wrap");
+      const avatar = document.querySelector(".avatar");
+      const shine = document.querySelector(".avatar-shine");
+      // Replays every time it scrolls into view (photo + "Mikey" letters)
+      const replay = new IntersectionObserver(
+        (en) => en.forEach((e) => e.target.classList.toggle("shown", e.isIntersecting)),
+        { threshold: 0.3 },
+      );
+      replay.observe(wrap);
+      replay.observe(document.querySelector(".about"));
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        avatar.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          const r = avatar.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          avatar.style.transition = "transform .15s ease-out";
+          avatar.style.transform = "rotateX(" + (0.5 - py) * 10 + "deg) rotateY(" + (px - 0.5) * 10 + "deg) scale(1.02)";
+          shine.style.setProperty("--sx", px * 100 + "%");
+          shine.style.setProperty("--sy", py * 100 + "%");
+          shine.style.opacity = "1";
+        });
+        avatar.addEventListener("pointerleave", () => {
+          avatar.style.transition = "";
+          avatar.style.transform = "";
+          shine.style.opacity = "0";
+        });
+      }
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const el = e.target;
+              el.classList.add("in");
+              io.unobserve(el);
+              // hand control back to the element's own hover transitions
+              setTimeout(() => el.classList.remove("reveal", "in"), 1400);
+            }
+          }),
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
 </html>
