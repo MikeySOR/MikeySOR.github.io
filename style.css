@@ -100,7 +100,7 @@ nav { height: 68px; display: flex; align-items: center; justify-content: space-b
 /* Sections */
 section { padding: clamp(72px, 10vw, 120px) 0; }
 .alt { background: var(--bg-alt); border-top: 1px solid #1a1d23; border-bottom: 1px solid #1a1d23; }
-.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
 .eyebrow { font-family: "Geist Mono", monospace; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; }
 h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; }
 .section-head p { max-width: 380px; color: var(--muted); text-wrap: pretty; }
@@ -110,7 +110,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; letter-spacing: -
 .card:hover { border-color: #3b8f5c; transform: translateY(-4px); }
 .card { position: relative; isolation: isolate; }
 .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(74, 222, 128, 0.09), transparent 40%); }
-.card-num { font-family: "Geist Mono", monospace; font-size: 0.8rem; color: var(--faint); margin-bottom: 56px; }
+.card-num { font-family: "Geist Mono", monospace; font-size: 0.8rem; color: var(--faint); margin-bottom: 28px; }
 .card h3 { font-size: 1.4rem; letter-spacing: -0.015em; margin-bottom: 10px; }
 .card > p { color: var(--muted); margin-bottom: 24px; text-wrap: pretty; }
 .list { list-style: none; display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.94rem; color: var(--text-soft); }
@@ -190,7 +190,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; letter-spacing: -
 /* About: fits on screen */
 /* bij klik op "About me" start de inhoud net onder de menubalk (de lege ruimte boven wordt overgeslagen) */
 #about { scroll-margin-top: calc(-1 * clamp(72px, 10vw, 120px)); }
-#services, #how-it-works, #pricing { scroll-margin-top: calc(-1 * clamp(72px, 10vw, 120px) - 4px); }
+#services, #how-it-works, #pricing { scroll-margin-top: calc(-1 * clamp(72px, 10vw, 120px) + 8px); }
 .about h2 { margin-bottom: 18px; }
 .skills { margin-top: 24px; }
 .socials { margin-top: 28px; padding-top: 20px; }
