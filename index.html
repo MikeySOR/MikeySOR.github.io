@@ -9,10 +9,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Space+Grotesk:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="style.css?v=8" />
+    <link rel="stylesheet" href="style.css?v=9" />
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
+    <canvas class="stars" aria-hidden="true"></canvas>
+
     <header>
       <nav class="container">
         <a href="#top" class="logo">Mikey<span>Sorgeloos</span></a>
@@ -40,15 +42,14 @@
     <main id="top">
       <!-- HERO -->
       <section class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
+        <canvas class="hero-sky" aria-hidden="true"></canvas>
         <div class="container">
-          <div class="tag reveal"><span class="dot"></span>Websites &amp; automation · Belgium</div>
           <h1>
-            <span class="reveal" style="--d: 80ms">A website that works.</span>
-            <span class="reveal" style="--d: 180ms"><em>Automation</em> <span class="dim">that saves you time.</span></span>
+            <span>Websites</span>
+            <span>&amp; automation</span>
+            <span class="h-small">for small businesses</span>
           </h1>
           <div class="hero-bottom reveal" style="--d: 300ms">
-            <p>I build websites and Python scripts to help make your work a little easier. Whether you need a simple website or want to automate repetitive tasks.</p>
             <div class="hero-actions">
               <a href="#contact" data-tab="plan" class="btn btn-primary">Get a free quote <span>→</span></a>
               <a href="#services" class="btn btn-ghost">View my services</a>
@@ -57,15 +58,18 @@
         </div>
       </section>
 
-      <!-- MARQUEE -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span>Custom websites</span><i></i><span>Python automation</span><i></i><span>Responsive design</span><i></i><span>Excel &amp; CSV processing</span><i></i><span>SEO-friendly</span><i></i><span>Automated reports</span><i></i><span>Maintenance &amp; updates</span><i></i><span>HTML · CSS · JavaScript</span><i></i>
-          </div>
-          <div class="marquee-group">
-            <span>Custom websites</span><i></i><span>Python automation</span><i></i><span>Responsive design</span><i></i><span>Excel &amp; CSV processing</span><i></i><span>SEO-friendly</span><i></i><span>Automated reports</span><i></i><span>Maintenance &amp; updates</span><i></i><span>HTML · CSS · JavaScript</span><i></i>
-          </div>
+      <!-- BLACK HOLE: spits out these words -->
+      <div class="hole" aria-hidden="true">
+        <canvas></canvas>
+        <div class="hole-words">
+          <span>Custom websites</span>
+          <span>Python automation</span>
+          <span>Responsive design</span>
+          <span>Excel &amp; CSV processing</span>
+          <span>SEO-friendly</span>
+          <span>Automated reports</span>
+          <span>Maintenance &amp; updates</span>
+          <span>HTML · CSS · JavaScript</span>
         </div>
       </div>
 
@@ -74,14 +78,11 @@
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <div class="eyebrow">01 — Services</div>
               <h2>What I can do for you</h2>
             </div>
-            <p>Ideal for small businesses, clubs and freelancers who want to grow online.</p>
           </div>
-          <div class="grid">
+          <div class="puzzle">
             <div class="card reveal">
-              <div class="card-num">/01</div>
               <h3>Custom websites</h3>
               <p>A professional site that looks great on phone, tablet and desktop.</p>
               <ul class="list">
@@ -91,7 +92,6 @@
               </ul>
             </div>
             <div class="card reveal" style="--d: 100ms">
-              <div class="card-num">/02</div>
               <h3>Python automation</h3>
               <p>Let the computer handle the repetitive work so you can focus on your business.</p>
               <ul class="list">
@@ -101,7 +101,6 @@
               </ul>
             </div>
             <div class="card reveal" style="--d: 200ms">
-              <div class="card-num">/03</div>
               <h3>Maintenance &amp; updates</h3>
               <p>Updating, improving or speeding up your existing website.</p>
               <ul class="list">
@@ -115,14 +114,12 @@
       </section>
 
       <!-- HOW IT WORKS -->
-      <section id="how-it-works" class="alt">
+      <section id="how-it-works">
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <div class="eyebrow">02 — Process</div>
               <h2>How we work together</h2>
             </div>
-            <p>Clear and simple, from first conversation to delivery.</p>
           </div>
           <div class="steps">
             <div class="step reveal">
@@ -154,42 +151,57 @@
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <div class="eyebrow">03 — Pricing</div>
               <h2>Packages</h2>
             </div>
-            <p>Transparent starting prices. Every project gets a custom quote.</p>
           </div>
-          <div class="grid">
-            <div class="card price-card reveal">
-              <h3>Starter</h3>
-              <div class="price">from <strong>€350</strong></div>
-              <ul class="list">
-                <li>One-page website</li>
-                <li>Mobile-friendly</li>
-                <li>Contact form</li>
-              </ul>
-              <a href="#contact" data-tab="plan" class="btn btn-ghost">Request a quote</a>
+          <div class="grid packs">
+            <div class="reveal" style="--d: 0ms">
+              <div class="pack leaf">
+                <h3><button type="button" class="pack-head" aria-expanded="false" aria-controls="pack-starter"><span class="pack-name">Starter</span><span class="pack-plus" aria-hidden="true"></span></button></h3>
+                <div class="pack-body" id="pack-starter">
+                  <div class="pack-in">
+                    <div class="price">from <strong>€350</strong></div>
+                    <ul class="list">
+                      <li>One-page website</li>
+                      <li>Mobile-friendly</li>
+                      <li>Contact form</li>
+                    </ul>
+                    <a href="#contact" data-tab="plan" class="btn btn-primary">Request a quote</a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="card price-card featured reveal" style="--d: 100ms">
-              <span class="badge">Popular</span>
-              <h3>Business</h3>
-              <div class="price">from <strong>€750</strong></div>
-              <ul class="list">
-                <li>Website up to 5 pages</li>
-                <li>Basic SEO</li>
-                <li>1 month of free changes</li>
-              </ul>
-              <a href="#contact" data-tab="plan" class="btn btn-primary">Request a quote</a>
+            <div class="reveal" style="--d: 100ms">
+              <div class="pack leaf">
+                <h3><button type="button" class="pack-head" aria-expanded="false" aria-controls="pack-business"><span class="pack-name">Business<small>Popular</small></span><span class="pack-plus" aria-hidden="true"></span></button></h3>
+                <div class="pack-body" id="pack-business">
+                  <div class="pack-in">
+                    <div class="price">from <strong>€750</strong></div>
+                    <ul class="list">
+                      <li>Website up to 5 pages</li>
+                      <li>Basic SEO</li>
+                      <li>1 month of free changes</li>
+                    </ul>
+                    <a href="#contact" data-tab="plan" class="btn btn-primary">Request a quote</a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="card price-card reveal" style="--d: 200ms">
-              <h3>Automation</h3>
-              <div class="price">from <strong>€150</strong> / script</div>
-              <ul class="list">
-                <li>Analysis of your workflow</li>
-                <li>Custom Python script</li>
-                <li>Manual included</li>
-              </ul>
-              <a href="#contact" data-tab="plan" class="btn btn-ghost">Request a quote</a>
+            <div class="reveal" style="--d: 200ms">
+              <div class="pack leaf">
+                <h3><button type="button" class="pack-head" aria-expanded="false" aria-controls="pack-automation"><span class="pack-name">Automation</span><span class="pack-plus" aria-hidden="true"></span></button></h3>
+                <div class="pack-body" id="pack-automation">
+                  <div class="pack-in">
+                    <div class="price">from <strong>€150</strong> / script</div>
+                    <ul class="list">
+                      <li>Analysis of your workflow</li>
+                      <li>Custom Python script</li>
+                      <li>Manual included</li>
+                    </ul>
+                    <a href="#contact" data-tab="plan" class="btn btn-primary">Request a quote</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <p class="note reveal">Hosting and domain name are not included, but I'm happy to help you choose.</p>
@@ -197,7 +209,7 @@
       </section>
 
       <!-- ABOUT ME -->
-      <section id="about" class="alt">
+      <section id="about">
         <div class="container split">
           <div class="avatar-wrap reveal">
             <div class="avatar">
@@ -207,9 +219,8 @@
             </div>
           </div>
           <div class="about reveal" style="--d: 120ms">
-            <div class="eyebrow">04 — About me</div>
             <h2>Hi, I'm <span class="mikey" aria-label="Mikey"><span class="l" style="--i: 0"><span>M</span></span><span class="l" style="--i: 1"><span>i</span></span><span class="l" style="--i: 2"><span>k</span></span><span class="l" style="--i: 3"><span>e</span></span><span class="l" style="--i: 4"><span>y</span></span></span>.</h2>
-            <p>My name is Mikey Sorgeloos, and I build websites and Python automation for small businesses, clubs and freelancers. I chose IT because I enjoy solving problems with technology. I've earned certifications in Python and build websites using HTML, CSS and JavaScript. Alongside my full-time job, I run this small business, so you get personal follow-up, clear agreements and a fair price.</p>
+            <p>I like solving problems with a computer. That's why I learned Python and started building websites. I do this next to my full-time job, so you always talk to me, and you know the price before I start.</p>
             <div class="skills">
               <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Automation</span>
             </div>
@@ -235,7 +246,7 @@
             </div>
             <!-- GAME -->
             <div class="game-block">
-              <div class="socials-label">Something I built</div>
+              <div class="socials-label">Games I build</div>
               <a href="m-pong/index.html" target="_blank" rel="noopener" class="game-card" aria-label="Play M-Pong in a new tab">
                 <span class="game-scan" aria-hidden="true"></span>
                 <span class="game-thumb"><img src="m-pong/background.jpg" alt="" /><span class="game-play" aria-hidden="true">▶ PLAY</span></span>
@@ -243,6 +254,22 @@
                 <span class="game-court" aria-hidden="true"><i class="gc-p gc-l"></i><i class="gc-b"></i><i class="gc-p gc-r"></i></span>
                 <span class="game-arrow" aria-hidden="true">↗</span>
               </a>
+              <!-- Horror game: not a link yet. When it is finished, copy the M-Pong card above. -->
+              <div class="game-card horror">
+                <span class="game-thumb" aria-hidden="true">
+                  <svg viewBox="0 0 96 62" preserveAspectRatio="xMidYMid slice">
+                    <defs><radialGradient id="hz-light" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".5" stop-color="#8c1414"/><stop offset="1" stop-color="#2a0606"/></radialGradient></defs>
+                    <path fill="#0a0607" d="M0 0h96v62H0z"/>
+                    <path fill="#160c0d" d="M0 0l36 15v30L0 62zM96 0L60 15v30l36 17z"/>
+                    <path fill="#1f1011" d="M0 62l36-17h24l36 17z"/>
+                    <path stroke="#2c1718" fill="none" d="M12 5v51M24 10v41M84 5v51M72 10v41"/>
+                    <g class="hz-lamp"><path fill="url(#hz-light)" d="M36 15h24v30H36z"/><path fill="#ff3b30" opacity=".16" d="M36 45h24l22 17H14z"/></g>
+                    <path class="hz-man" fill="#050303" d="M48 20c2.300 0 3.600 1.800 3.600 4 0 1.700-.7 3-1.700 3.700 3 .8 4.100 3 4.400 6.300l.7 9-1.700.2-1.200-7-.5 8.800h-7.200l-.5-8.800-1.200 7-1.700-.2.700-9c.3-3.300 1.400-5.500 4.400-6.300-1-.7-1.700-2-1.700-3.700 0-2.200 1.300-4 3.600-4z"/>
+                  </svg>
+                </span>
+                <span class="game-text"><span class="game-title">Horror game</span><span class="game-sub">Coming soon</span></span>
+                <svg class="hz-eyes" viewBox="0 0 64 38" aria-hidden="true"><g class="hz-lid"><path d="M7 14Q18 13 28 23Q15 28 7 14z"/><path d="M57 14Q46 13 36 23Q49 28 57 14z"/><g class="hz-pupils"><ellipse cx="18" cy="19.500" rx="1.500" ry="3.600"/><ellipse cx="46" cy="19.500" rx="1.500" ry="3.600"/></g></g></svg>
+              </div>
             </div>
           </div>
         </div>
@@ -259,7 +286,6 @@
       <section class="contact-section">
         <div class="container split contact">
           <div class="reveal">
-            <div class="eyebrow">05 — Contact</div>
             <h2>Let's talk.</h2>
             <p class="contact-intro">Tell me briefly about your project, or plan your website in 2 minutes. I'll reply within 48 hours.</p>
             <div class="contact-meta">
@@ -520,33 +546,419 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
-      // Cursor spotlight on cards + hero glow
-      const cards = document.querySelectorAll(".card");
-      let mouse = null;
+      // Starry sky behind the whole page: far stars move slower than near ones when you scroll
+      (() => {
+        const cv = document.querySelector(".stars"), g = cv.getContext("2d"), TAU = Math.PI * 2;
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let W = 0, H = 0, stars = [], last = 0;
+        const draw = (t) => {
+          g.clearRect(0, 0, W, H);
+          const top = still ? 0 : window.scrollY;
+          stars.forEach((s) => {
+            const y = (((s.y * H - top * s.depth) % H) + H) % H, x = s.x * W;
+            const glow = s.light * (still ? 1 : 0.65 + 0.35 * Math.sin(t * s.speed + s.start));
+            g.globalAlpha = glow;
+            g.fillStyle = s.color;
+            g.beginPath(); g.arc(x, y, s.size, 0, TAU); g.fill();
+            if (s.size > 1.35) {
+              // the brightest ones get a small sparkle
+              const l = s.size * (3 + 2.5 * glow);
+              g.globalAlpha = glow * 0.55; g.strokeStyle = s.color; g.lineWidth = 0.7;
+              g.beginPath(); g.moveTo(x - l, y); g.lineTo(x + l, y); g.moveTo(x, y - l); g.lineTo(x, y + l); g.stroke();
+            }
+          });
+          g.globalAlpha = 1;
+        };
+        const size = () => {
+          const d = Math.min(window.devicePixelRatio || 1, 2), w = window.innerWidth, hh = window.innerHeight;
+          if (w !== W) stars = Array.from({ length: Math.round(Math.min(330, Math.max(110, (w * hh) / 5200))) }, () => {
+            const near = Math.pow(Math.random(), 3.2);
+            return { x: Math.random(), y: Math.random(), size: 0.4 + near * 1.3, light: 0.3 + near * 0.6, depth: 0.03 + near * 0.16, speed: 0.4 + Math.random() * 1.6, start: Math.random() * TAU, color: Math.random() < 0.22 ? "#86efac" : "#eef4f1" };
+          });
+          W = w; H = hh;
+          cv.width = W * d; cv.height = H * d;
+          g.setTransform(d, 0, 0, d, 0, 0);
+          draw(last / 1000);
+        };
+        size();
+        window.addEventListener("resize", size);
+        if (still) return;
+        const tick = (now) => {
+          requestAnimationFrame(tick);
+          if (now - last < 30) return;
+          last = now; draw(now / 1000);
+        };
+        requestAnimationFrame(tick);
+      })();
+
+      // Headline: asteroid invasion. Every asteroid that lands leaves one letter behind.
+      (() => {
+        const hero = document.querySelector(".hero"), head = hero.querySelector("h1"), sky = hero.querySelector(".hero-sky");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        // Split the headline into letters (screen readers still get the full sentence)
+        const lines = [...head.children];
+        head.setAttribute("aria-label", lines.map((l) => l.textContent.trim()).join(" "));
+        lines.forEach((l) => {
+          const text = l.textContent.trim();
+          l.setAttribute("aria-hidden", "true");
+          l.textContent = "";
+          [...text].forEach((c) => {
+            const s = document.createElement("span");
+            s.className = "ch wait";
+            s.textContent = s.dataset.c = c;
+            l.appendChild(s);
+          });
+        });
+        const all = [...head.querySelectorAll(".ch")];
+        all.forEach((c, i) => c.style.setProperty("--i", i));
+        const small = all.filter((c) => c.parentElement.classList.contains("h-small"));
+        const big = all.filter((c) => !small.includes(c) && c.textContent.trim());
+
+        const g = sky.getContext("2d"), TAU = Math.PI * 2;
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        let W = 0, H = 0, unit = 100, clock = 0, last = 0, raf = 0, done = false, nextPasser = 6;
+        let rocks = [], sparks = [], rings = [], passers = [];
+
+        const resize = () => {
+          const d = Math.min(window.devicePixelRatio || 1, 2);
+          W = hero.clientWidth; H = hero.clientHeight;
+          unit = parseFloat(getComputedStyle(head).fontSize);
+          sky.width = W * d; sky.height = H * d;
+          g.setTransform(d, 0, 0, d, 0, 0);
+        };
+
+        // A lumpy rock with a few craters
+        const shape = () => {
+          const n = 17;
+          return {
+            pts: Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU, r = rnd(0.84, 1.06); return [Math.cos(a) * r, Math.sin(a) * r]; }),
+            pits: Array.from({ length: 7 }, () => { const a = rnd(0, TAU), r = rnd(0.1, 0.8); return [Math.cos(a) * r, Math.sin(a) * r, rnd(0.06, 0.22)]; }),
+          };
+        };
+        const drawRock = (o, x, y, r, rot, heat) => {
+          g.save();
+          g.translate(x, y); g.rotate(rot); g.scale(r, r);
+          const edge = new Path2D();
+          o.pts.forEach((p, i) => (i ? edge.lineTo(p[0], p[1]) : edge.moveTo(p[0], p[1])));
+          edge.closePath();
+          // the light stays top left while the rock spins
+          const lx = Math.cos(-rot - 2.3) * 0.5, ly = Math.sin(-rot - 2.3) * 0.5;
+          const f = g.createRadialGradient(lx, ly, 0.05, lx * 0.3, ly * 0.3, 1.25);
+          f.addColorStop(0, "#a9b3ae"); f.addColorStop(0.45, "#59625e"); f.addColorStop(1, "#1b201e");
+          g.fillStyle = f; g.fill(edge);
+          g.save(); g.clip(edge);
+          o.pits.forEach((p) => {
+            g.fillStyle = "rgba(10,14,12,.5)"; g.beginPath(); g.arc(p[0], p[1], p[2], 0, TAU); g.fill();
+            g.strokeStyle = "rgba(205,220,212,.28)"; g.lineWidth = 0.035; g.stroke();
+          });
+          g.restore();
+          if (heat) { g.strokeStyle = "rgba(187,247,208," + heat + ")"; g.lineWidth = 0.07; g.stroke(edge); }
+          g.restore();
+        };
+        const drawTail = (x, y, vx, vy, r, len, alpha) => {
+          const m = Math.hypot(vx, vy) || 1, ux = vx / m, uy = vy / m;
+          const layer = (w, l, a, rgb) => {
+            const ex = x - ux * l, ey = y - uy * l, f = g.createLinearGradient(x, y, ex, ey);
+            f.addColorStop(0, "rgba(" + rgb + "," + a + ")"); f.addColorStop(1, "rgba(" + rgb + ",0)");
+            g.fillStyle = f;
+            g.beginPath(); g.moveTo(x - uy * w, y + ux * w);
+            g.quadraticCurveTo(x + ux * w * 1.9, y + uy * w * 1.9, x + uy * w, y - ux * w);
+            g.lineTo(ex, ey); g.fill();
+          };
+          g.globalCompositeOperation = "lighter";
+          // many thin layers make a soft flame instead of a hard edge
+          for (let i = 0; i < 9; i++) layer(r * (1.5 - i * 0.13), len * (1 - i * 0.07), 0.1 * alpha, i < 5 ? "34,197,94" : "190,255,212");
+          g.globalCompositeOperation = "source-over";
+        };
+
+        const boom = (x, y, power, count) => {
+          rings.push({ x, y, t: 0, life: 0.45 + power * 0.25, size: Math.max(30, unit * 0.62) * power });
+          for (let i = 0; i < count && sparks.length < 420; i++) {
+            const a = rnd(0, TAU), v = rnd(60, 420) * Math.sqrt(power) * Math.max(0.5, Math.min(1, unit / 120));
+            sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, t: 0, life: rnd(0.4, 1.2), s: rnd(1, 3.2), rock: Math.random() < 0.3 });
+          }
+        };
+        const land = (el) => { el.classList.remove("wait"); el.classList.add("hit"); };
+        const shake = (px) => head.parentElement.animate(
+          [0, 1, -0.8, 0.6, -0.4, 0.2, 0].map((k, i) => ({ transform: "translate(" + k * px * (i % 2 ? 1 : -0.6) + "px," + k * px + "px)" })), { duration: 480 });
+        const middle = (el) => {
+          const a = el.getBoundingClientRect(), b = hero.getBoundingClientRect();
+          return [a.left - b.left + a.width / 2, a.top - b.top + a.height * 0.55];
+        };
+
+        const start = () => {
+          all.forEach((c) => { c.classList.remove("hit"); c.classList.add("wait"); });
+          rocks = []; done = false; clock = 0; nextPasser = 7;
+          const add = (el, at, size, flight, angle) => rocks.push({ el, at, size, flight, angle, o: shape(), rot: rnd(0, TAU), spin: rnd(-6, 6) });
+          [...big].sort(() => Math.random() - 0.5).forEach((el, i) =>
+            add(el, 0.15 + i * 0.105, unit * rnd(0.17, 0.27), rnd(0.75, 1), -Math.PI / 2 + rnd(-1.25, 1.25)));
+          // the last, biggest one brings the bottom line
+          add(null, 0.35 + big.length * 0.105, unit * 0.55, 1.15, -Math.PI / 2 + 0.6);
+        };
+        const finish = () => { all.forEach(land); rocks = []; done = true; };
+
+        const frame = (now) => {
+          raf = requestAnimationFrame(frame);
+          const dt = Math.min(0.04, (now - last) / 1000 || 0);
+          last = now; clock += dt;
+          g.clearRect(0, 0, W, H);
+
+          // now and then one drifts past
+          if (done && clock > nextPasser) {
+            nextPasser = clock + rnd(3.5, 7);
+            const right = Math.random() < 0.5;
+            passers.push({ x: right ? W + 60 : -60, y: rnd(0, H * 0.45), vx: (right ? -1 : 1) * rnd(260, 460), vy: rnd(60, 170), r: rnd(5, 11), o: shape(), rot: 0 });
+          }
+          passers = passers.filter((p) => p.x > -200 && p.x < W + 200 && p.y < H + 100);
+          passers.forEach((p) => {
+            p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 2;
+            drawTail(p.x, p.y, p.vx, p.vy, p.r, p.r * 15, 0.6);
+            drawRock(p.o, p.x, p.y, p.r, p.rot, 0.4);
+          });
+
+          rocks = rocks.filter((k) => {
+            const u = (clock - k.at) / k.flight;
+            if (u < 0) return true;
+            const [tx, ty] = middle(k.el || lines[lines.length - 1]);
+            if (u >= 1) {
+              if (k.el) { land(k.el); boom(tx, ty, 1, 20); shake(3); }
+              else {
+                boom(tx, ty, 5, 110); boom(tx, ty, 2.4, 40); shake(12);
+                small.map((c) => [c, Math.abs(middle(c)[0] - tx)]).forEach(([c, d]) => setTimeout(() => land(c), d * 1.1));
+                done = true;
+              }
+              return false;
+            }
+            // starts close to the viewer (large) and shrinks towards the headline
+            const far = (1 - Math.pow(u, 1.5)) * Math.max(W * 0.6, H) * 1.15;
+            const cx = Math.cos(k.angle), cy = Math.sin(k.angle), x = tx + cx * far, y = ty + cy * far;
+            const r = k.size * (1 + 1.1 * (1 - u));
+            drawTail(x, y, -cx, -cy, r, r * (5 + 5 * u), 0.5 + 0.5 * u);
+            drawRock(k.o, x, y, r, k.rot + k.spin * u, 0.25 + 0.6 * u);
+            if (Math.random() < 0.6 && sparks.length < 420)
+              sparks.push({ x: x + rnd(-r, r) * 0.6, y: y + rnd(-r, r) * 0.6, vx: cx * 60 + rnd(-30, 30), vy: cy * 60 + rnd(-30, 30), t: 0, life: rnd(0.25, 0.6), s: rnd(0.8, 2), rock: false });
+            return true;
+          });
+
+          g.globalCompositeOperation = "lighter";
+          rings = rings.filter((o) => (o.t += dt) < o.life);
+          rings.forEach((o) => {
+            const u = o.t / o.life, e = 1 - Math.pow(1 - u, 3);
+            const f = g.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.size * 0.95);
+            f.addColorStop(0, "rgba(236,255,242," + 0.85 * (1 - u) * (1 - u) + ")");
+            f.addColorStop(0.35, "rgba(74,222,128," + 0.4 * (1 - u) * (1 - u) + ")");
+            f.addColorStop(1, "rgba(74,222,128,0)");
+            g.fillStyle = f; g.beginPath(); g.arc(o.x, o.y, o.size, 0, TAU); g.fill();
+            g.strokeStyle = "rgba(187,247,208," + 0.6 * (1 - u) + ")"; g.lineWidth = 2.5 * (1 - u) + 0.3;
+            g.beginPath(); g.arc(o.x, o.y, o.size * 1.5 * e, 0, TAU); g.stroke();
+          });
+          g.globalCompositeOperation = "source-over";
+          sparks = sparks.filter((s) => (s.t += dt) < s.life);
+          sparks.forEach((s) => {
+            s.vy += 520 * dt * (s.rock ? 1 : 0.35);
+            s.x += s.vx * dt; s.y += s.vy * dt;
+            const a = 1 - s.t / s.life;
+            if (s.rock) { g.fillStyle = "rgba(140,150,145," + a + ")"; g.fillRect(s.x - s.s, s.y - s.s, s.s * 2, s.s * 1.6); }
+            else {
+              g.strokeStyle = "rgba(" + (a > 0.6 ? "236,255,242" : "74,222,128") + "," + a + ")"; g.lineWidth = s.s;
+              g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - s.vx * 0.03, s.y - s.vy * 0.03); g.stroke();
+            }
+          });
+        };
+
+        resize();
+        new ResizeObserver(resize).observe(hero);
+        // Only runs while the top of the page is on screen
+        const watch = new IntersectionObserver((en) => en.forEach((e) => {
+          cancelAnimationFrame(raf); raf = 0;
+          if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(frame); }
+          else if (!done) finish();
+        }));
+        const wait = new Promise((r) => setTimeout(r, 1200));
+        Promise.race([document.fonts.ready, wait]).then(() => { start(); watch.observe(hero); });
+        setTimeout(() => { if (!done) finish(); }, 9000);
+
+        // Click or tap: again. Mouse over a letter: sparks.
+        head.addEventListener("click", start);
+        all.forEach((c) => c.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "mouse" && c.classList.contains("hit")) { const [x, y] = middle(c); boom(x, y, 0.5, 8); }
+        }));
+      })();
+
+      // Black hole that spits out the words
+      (() => {
+        const box = document.querySelector(".hole"), cv = box.querySelector("canvas"), g = cv.getContext("2d");
+        const words = [...box.querySelectorAll(".hole-words span")].map((s) => s.textContent);
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const TAU = Math.PI * 2, EVERY = 1.15, SPEED = 0.7; // lower SPEED = slower black hole
+        let W = 0, H = 0, R = 60, time = 9, last = 0, raf = 0, lean = 0, leanTo = 0;
+        box.classList.add("on");
+
+        // dust circling the hole: close = fast, far = slow
+        const dust = Array.from({ length: 340 }, () => {
+          const a = 1.28 + Math.pow(Math.random(), 1.5) * 2.3;
+          return { a, at: Math.random() * TAU, v: 2.6 / Math.pow(a, 1.5), len: 0.1 + Math.random() * 0.3, w: 0.5 + Math.random() * 1.5, o: 0.25 + Math.random() * 0.75 };
+        });
+        const debris = Array.from({ length: 70 }, () => ({ at: Math.random(), dir: Math.random() * TAU, v: 0.07 + Math.random() * 0.07, w: 0.5 + Math.random() * 0.8, o: 0.4 + Math.random() * 0.6 }));
+        const size = () => {
+          const d = Math.min(window.devicePixelRatio || 1, 2);
+          W = box.clientWidth; H = box.clientHeight; R = W < 760 ? 40 : 56;
+          cv.width = W * d; cv.height = (H + 320) * d;
+          g.setTransform(d, 0, 0, d, 0, 0);
+          if (still) draw();
+        };
+
+        const disk = (front, power) => {
+          const tilt = 0.24 + lean * 0.1, from = front ? 0 : Math.PI;
+          for (let i = 0; i < 16; i++) {
+            const a = R * (1.3 + i * 0.145), f = g.createLinearGradient(-a, 0, a, 0), o = 0.32 * Math.pow(1 - i / 16, 1.4) * power;
+            f.addColorStop(0, "rgba(200,255,218," + o * 1.7 + ")"); f.addColorStop(0.5, "rgba(74,222,128," + o + ")"); f.addColorStop(1, "rgba(34,150,80," + o * 0.6 + ")");
+            g.strokeStyle = f; g.lineWidth = R * 0.12;
+            g.beginPath(); g.ellipse(0, 0, a, a * tilt, 0, from, from + Math.PI); g.stroke();
+          }
+          dust.forEach((p) => {
+            const t = (((p.at - time * p.v) % TAU) + TAU) % TAU;
+            if ((t < Math.PI) !== front) return;
+            const bright = 0.55 - 0.45 * Math.cos(t);
+            g.strokeStyle = "rgba(" + (p.a < 1.9 ? "214,255,228" : "110,235,155") + "," + p.o * bright * Math.min(1, (3.7 - p.a) * 0.9) + ")";
+            g.lineWidth = p.w;
+            g.beginPath(); g.ellipse(0, 0, p.a * R, p.a * R * tilt, 0, t, t + p.len); g.stroke();
+          });
+        };
+
+        const word = (k, age) => {
+          const n = words.length, text = words[((k % n) + n) % n], side = k % 2 ? 1 : -1, lane = (((Math.floor(k / 2) % 3) + 3) % 3) - 1;
+          const narrow = W < 760, out = 1 - Math.exp(-age * 2.1);
+          let x, y;
+          if (narrow) {
+            y = side * ((R + 26) * out + age * 20);
+            x = lane * W * 0.09 * out;
+          } else {
+            x = side * (R * 4.6 * out + age * Math.max(52, W * 0.042));
+            y = lane * H * 0.33 * out;
+          }
+          // comes out in a spiral, then straightens
+          const swirl = 2.4 * Math.exp(-age * 2.6), c = Math.cos(swirl), s = Math.sin(swirl);
+          return { text, x: x * c - y * s, y: (x * s + y * c) * (narrow ? 1 : 1 - 0.5 * Math.min(1, swirl)), rot: side * 1.3 * Math.exp(-age * 2.8), size: 0.08 + 0.92 * (1 - Math.exp(-age * 1.7)), pull: 1 + 1.5 * Math.exp(-age * 2.4), age, narrow };
+        };
+        const drawWord = (p, alpha) => {
+          const edge = p.narrow ? Math.min(1, Math.max(0, (H / 2 - 10 - Math.abs(p.y)) / 34)) : 1;
+          const heat = Math.exp(-p.age * 1.1), mix = (a, b) => Math.round(a + (b - a) * (1 - heat));
+          g.save();
+          g.translate(p.x, p.y); g.rotate(p.rot); g.scale(p.size * p.pull, p.size / Math.sqrt(p.pull));
+          g.globalAlpha = Math.min(1, p.age * 5) * alpha * edge;
+          if (heat > 0.12 && alpha === 1) { g.shadowColor = "rgba(74,222,128," + Math.min(1, heat * 1.6) + ")"; g.shadowBlur = 26 * heat; }
+          g.fillStyle = "rgb(" + mix(134, 236) + "," + mix(255, 238) + "," + mix(172, 241) + ")";
+          g.fillText(p.text, 0, 0);
+          g.restore();
+        };
+
+        const draw = () => {
+          g.clearRect(0, 0, W, H + 320);
+          g.save();
+          g.translate(W / 2, H / 2 + 160);
+          const newest = Math.floor(time / EVERY), since = time - newest * EVERY;
+          const kick = Math.exp(-since * 5);
+
+          let f = g.createRadialGradient(0, 0, R, 0, 0, R * 5);
+          f.addColorStop(0, "rgba(74,222,128," + (0.2 + 0.14 * kick) + ")"); f.addColorStop(0.4, "rgba(74,222,128,.05)"); f.addColorStop(1, "rgba(74,222,128,0)");
+          g.fillStyle = f; g.fillRect(-W / 2, -H / 2 - 160, W, H + 320);
+
+          // debris from above and below spirals in
+          debris.forEach((p, i) => {
+            if (W < 760 && i % 2) return;
+            const u = (time * p.v + p.at) % 1, far = H / 2 + 150;
+            const spot = (q) => {
+              const r = R + (Math.max(far, W * 0.36) - R) * Math.pow(1 - q, 0.75), t = p.dir - 3.4 * Math.pow(q, 1.8);
+              return [Math.cos(t) * r, Math.sin(t) * r * (far / Math.max(far, W * 0.36))];
+            };
+            const [x, y] = spot(u), tail = 0.03 + 0.05 * u;
+            g.strokeStyle = "rgba(134,239,172," + 0.42 * Math.min(1, u * 3) * p.o + ")"; g.lineWidth = p.w;
+            g.beginPath(); g.moveTo(x, y);
+            for (let j = 1; j < 6; j++) g.lineTo(...spot(Math.max(0, u - (tail * j) / 5)));
+            g.stroke();
+          });
+
+          g.save(); g.rotate(-0.16 + lean * 0.05);
+          g.globalCompositeOperation = "lighter";
+          disk(false, 1 + kick * 0.5);
+          // light from behind, bent around the hole
+          f = g.createRadialGradient(0, 0, R * 0.98, 0, 0, R * 1.62);
+          f.addColorStop(0, "rgba(236,255,242,.95)"); f.addColorStop(0.1, "rgba(160,250,190,.6)"); f.addColorStop(0.45, "rgba(74,222,128,.2)"); f.addColorStop(1, "rgba(74,222,128,0)");
+          g.fillStyle = f; g.beginPath(); g.arc(0, 0, R * 1.62, 0, TAU); g.fill();
+          g.globalCompositeOperation = "source-over";
+          g.fillStyle = "#020403"; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+          g.globalCompositeOperation = "lighter";
+          disk(true, 1 + kick * 0.5);
+          g.restore();
+
+          // shockwave with every word
+          g.strokeStyle = "rgba(134,239,172," + 0.35 * Math.exp(-since * 3) + ")"; g.lineWidth = 1.5;
+          g.beginPath(); g.ellipse(0, 0, R + since * 260, (R + since * 260) * 0.55, -0.16, 0, TAU); g.stroke();
+
+          g.textAlign = "center"; g.textBaseline = "middle";
+          g.font = "600 " + (W < 760 ? 21 : 27) + 'px "Space Grotesk", sans-serif';
+          for (let k = newest - 24; k <= newest; k++) {
+            const age = time - k * EVERY, p = word(k, age);
+            if (Math.abs(p.x) > W / 2 + 240 || Math.abs(p.y) > H / 2 + 30) continue;
+            if (age < 1.1) for (let j = 3; j > 0; j--) if (age - j * 0.045 > 0) drawWord(word(k, age - j * 0.045), 0.16);
+            drawWord(p, 1);
+          }
+          g.restore();
+        };
+
+        const frame = (now) => {
+          raf = requestAnimationFrame(frame);
+          time += Math.min(0.05, (now - last) / 1000 || 0) * SPEED; last = now;
+          lean += (leanTo - lean) * 0.06;
+          draw();
+        };
+        size();
+        new ResizeObserver(size).observe(box);
+        document.fonts.ready.then(() => { if (still) draw(); });
+        if (still) return;
+        window.addEventListener("pointermove", (e) => {
+          const r = box.getBoundingClientRect();
+          leanTo = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 300));
+        }, { passive: true });
+        // Only runs while it is on screen
+        const seen = new IntersectionObserver((en) => en.forEach((e) => {
+          cancelAnimationFrame(raf);
+          if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        }));
+        seen.observe(box);
+      })();
+
+      // Packages: click a box to open it
+      document.querySelectorAll(".pack").forEach((pack) => {
+        const head = pack.querySelector(".pack-head"), body = pack.querySelector(".pack-body");
+        body.inert = true;
+        head.addEventListener("click", () => {
+          const open = pack.classList.toggle("open");
+          head.setAttribute("aria-expanded", open);
+          body.inert = !open;
+        });
+      });
+
+      // Horror card: the eyes follow the mouse
+      const eyes = document.querySelector(".hz-eyes");
       window.addEventListener("pointermove", (e) => {
-        mouse = { x: e.clientX, y: e.clientY };
+        const r = eyes.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, m = Math.hypot(dx, dy) || 1;
+        const k = Math.min(1, m / 120);
+        eyes.style.setProperty("--ex", (dx / m) * 4 * k + "px");
+        eyes.style.setProperty("--ey", (dy / m) * 1.6 * k + "px");
+      }, { passive: true });
+
+      // Cursor spotlight on cards
+      const cards = document.querySelectorAll(".card");
+      window.addEventListener("pointermove", (e) => {
         cards.forEach((c) => {
           const r = c.getBoundingClientRect();
           c.style.setProperty("--mx", e.clientX - r.left + "px");
           c.style.setProperty("--my", e.clientY - r.top + "px");
         });
       }, { passive: true });
-
-      const glow = document.querySelector(".hero-glow");
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        let gx = null, gy = null;
-        const tick = () => {
-          const r = glow.parentElement.getBoundingClientRect();
-          const tx = mouse ? mouse.x - r.left : r.width * 0.72;
-          const ty = mouse ? mouse.y - r.top : r.height * 0.35;
-          if (gx === null) { gx = tx; gy = ty; }
-          gx += (tx - gx) * 0.05;
-          gy += (ty - gy) * 0.05;
-          glow.style.transform = "translate(" + gx + "px," + gy + "px)";
-          requestAnimationFrame(tick);
-        };
-        tick();
-      }
 
       // About me photo: green wipe reveal + 3D tilt
       const wrap = document.querySelector(".avatar-wrap");
